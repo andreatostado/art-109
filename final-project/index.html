@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#008080">
+  <title>Pet Care Desktop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="desktop" aria-label="Pet care simulator">
+    <section class="window care-window" aria-labelledby="care-title">
+      <header class="title-bar">
+        <h1 id="care-title">pet care</h1>
+        <button class="title-close" type="button" aria-label="Close pet care window" data-close="care-window">×</button>
+      </header>
+      <div class="window-content care-content">
+        <p class="eyebrow">YOUR PET NEEDS YOU</p>
+        <p id="care-message" class="care-message" aria-live="polite">Ready for some care?</p>
+        <button id="feed-button" class="button primary-button" type="button">Feed pet</button>
+        <p class="inventory-line">Food in your computer: <strong id="food-count">2</strong></p>
+      </div>
+    </section>
+
+    <section class="window supplies-window" aria-labelledby="supplies-title">
+      <header class="title-bar">
+        <h2 id="supplies-title">computer food</h2>
+        <button class="title-close" type="button" aria-label="Close computer food window" data-close="supplies-window">×</button>
+      </header>
+      <div class="window-content supplies-content">
+        <div class="supply-row">
+          <span class="folder-icon" aria-hidden="true">▰</span>
+          <span>pet food</span>
+          <strong id="supply-count">2</strong>
+        </div>
+        <div class="supply-row">
+          <span class="folder-icon" aria-hidden="true">▰</span>
+          <span>care credits</span>
+          <strong id="credit-count">10</strong>
+        </div>
+        <button id="shop-button" class="button shop-button" type="button">
+          <span class="disc-icon" aria-hidden="true">◉</span>
+          Open shop
+        </button>
+      </div>
+    </section>
+
+    <section class="window progress-window" aria-labelledby="progress-title">
+      <header class="title-bar">
+        <h2 id="progress-title">progress . . .</h2>
+        <button class="title-close" type="button" aria-label="Close progress window" data-close="progress-window">×</button>
+      </header>
+      <div class="window-content progress-content">
+        <div
+          id="progress-track"
+          class="progress-track"
+          role="progressbar"
+          aria-label="Pet care progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <span id="progress-percent">0%</span>
+      </div>
+    </section>
+
+    <button id="objective-shortcut" class="desktop-shortcut" type="button">
+      <span class="shortcut-icon" aria-hidden="true">i</span>
+      Objective
+    </button>
+
+    <section id="shop-window" class="window shop-window" aria-labelledby="shop-title" hidden>
+      <header class="title-bar">
+        <h2 id="shop-title">pet shop</h2>
+        <button id="shop-close" class="title-close" type="button" aria-label="Close pet shop">×</button>
+      </header>
+      <div class="window-content shop-content">
+        <p>Food pack <span>+3 servings</span></p>
+        <p class="shop-balance">Your credits: <strong id="shop-credit-count">10</strong></p>
+        <button id="buy-button" class="button" type="button">Buy food — 5 credits</button>
+        <p id="shop-message" class="shop-message" aria-live="polite">A little food goes a long way.</p>
+      </div>
+    </section>
+
+    <section id="objective-window" class="window objective-window" role="dialog" aria-modal="true" aria-labelledby="objective-title">
+      <header class="title-bar">
+        <h2 id="objective-title">objective</h2>
+        <button id="objective-close" class="title-close" type="button" aria-label="Close objective">×</button>
+      </header>
+      <div class="window-content objective-content">
+        <span class="info-icon" aria-hidden="true">i</span>
+        <p id="objective-message">Feed your pet! Visit the shop if you run out of food.</p>
+      </div>
+      <footer class="dialog-actions">
+        <button id="objective-ok" class="button" type="button">OK</button>
+      </footer>
+    </section>
+
+    <p id="game-status" class="visually-hidden" role="status" aria-live="polite"></p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
