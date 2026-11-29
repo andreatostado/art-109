@@ -294,7 +294,7 @@ function render() {
   } else if (state.dataSquares === 0) {
     foodInstructions.textContent = "Training is complete. Open the shop to restock.";
   } else {
-    foodInstructions.textContent = "Drag a data square onto the subject. Each adds 10%. The shop unlocks at 100%.";
+  
   }
   progressFill.style.width = `${state.progress}%`;
   progressTrack.setAttribute("aria-valuenow", state.progress);
