@@ -4,102 +4,152 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#008080">
-  <title>Pet Care Desktop</title>
+  <title>AI Raising Desktop</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="desktop" aria-label="Pet care simulator">
-    <section class="window care-window" aria-labelledby="care-title">
-      <header class="title-bar">
-        <h1 id="care-title">pet care</h1>
-        <button class="title-close" type="button" aria-label="Close pet care window" data-close="care-window">×</button>
-      </header>
-      <div class="window-content care-content">
-        <p class="eyebrow">YOUR PET NEEDS YOU</p>
-        <p id="care-message" class="care-message" aria-live="polite">Ready for some care?</p>
-        <button id="feed-button" class="button primary-button" type="button">Feed pet</button>
-        <p class="inventory-line">Food in your computer: <strong id="food-count">2</strong></p>
-      </div>
-    </section>
+  <div id="game-page" class="game-page">
+    <header
+      id="game-page-handle"
+      class="game-page-handle"
+      tabindex="0"
+      aria-label="Move the game page by dragging its title bar or border, or using the arrow keys."
+    >
+      <span>AI Raising Desktop</span>
+      <span class="page-drag-hint" aria-hidden="true">DRAG TO MOVE</span>
+    </header>
+    <div class="game-viewport" tabindex="0" aria-label="Game area; scroll to view content when it overflows.">
+      <main class="desktop" aria-label="Pet care simulator">
+        <figure class="pet-display">
+          <img id="pet-image" src="media/neutral.png" alt="A vintage desktop computer with a neutral expression.">
+          <img class="pet-open-mouth" src="media/open-mouth.png" alt="" aria-hidden="true">
+        </figure>
+        <p id="subject-speech" class="speech-bubble" role="status" aria-live="polite" hidden></p>
 
-    <section class="window supplies-window" aria-labelledby="supplies-title">
-      <header class="title-bar">
-        <h2 id="supplies-title">computer food</h2>
-        <button class="title-close" type="button" aria-label="Close computer food window" data-close="supplies-window">×</button>
-      </header>
-      <div class="window-content supplies-content">
-        <div class="supply-row">
-          <span class="folder-icon" aria-hidden="true">▰</span>
-          <span>pet food</span>
-          <strong id="supply-count">2</strong>
-        </div>
-        <div class="supply-row">
-          <span class="folder-icon" aria-hidden="true">▰</span>
-          <span>care credits</span>
-          <strong id="credit-count">10</strong>
-        </div>
-        <button id="shop-button" class="button shop-button" type="button">
-          <span class="disc-icon" aria-hidden="true">◉</span>
-          Open shop
+        <section class="window care-window" aria-labelledby="care-title">
+          <header class="title-bar">
+            <h1 id="care-title">OBJECTIVE</h1>
+            <button class="title-close" type="button" aria-label="Close pet care window" data-close="care-window">×</button>
+          </header>
+          <div class="window-content care-content">
+            <p class="eyebrow">FEED AL THE AI!</p>
+            <p id="care-message" class="care-message" aria-live="polite">HE WANTS TO LEARN! </p>
+            <p class="feeding-hint">Each data adds 10% progress. The shop unlocks after training is complete.</p>
+            <p class="inventory-line">Data in storage: <strong id="data-square-count">10</strong></p>
+          </div>
+        </section>
+
+        <section class="window supplies-window" aria-labelledby="supplies-title">
+          <header class="title-bar">
+            <h2 id="supplies-title">STORAGE</h2>
+            <button class="title-close" type="button" aria-label="Close computer food window" data-close="supplies-window">×</button>
+          </header>
+          <div class="window-content supplies-content">
+            <div class="supply-row">
+              <span class="folder-icon" aria-hidden="true">▰</span>
+              <span>Data</span>
+              <strong id="data-supply-count">10</strong>
+            </div>
+            <p id="food-instructions" class="food-instructions">Feed all 10 starting data to complete training. The shop unlocks at 100%.</p>
+            <div class="food-grid" aria-label="Data types">
+              <button class="food-item" type="button" data-food="dog videos" aria-label="dog videos: 0 fed">
+                <span aria-hidden="true"></span><span>dog videos</span><span class="data-type-count" aria-hidden="true">0</span>
+              </button>
+              <button class="food-item" type="button" data-food="fanfiction" aria-label="fanfiction: 0 fed">
+                <span aria-hidden="true"></span><span>fanfiction</span><span class="data-type-count" aria-hidden="true">0</span>
+              </button>
+              <button class="food-item" type="button" data-food="research" aria-label="research: 0 fed">
+                <span aria-hidden="true"></span><span>research</span><span class="data-type-count" aria-hidden="true">0</span>
+              </button>
+              <button class="food-item" type="button" data-food="chatbots" aria-label="chatbots: 0 fed">
+                <span aria-hidden="true"></span><span>chatbots</span><span class="data-type-count" aria-hidden="true">0</span>
+              </button>
+              <button class="food-item" type="button" data-food="social media" aria-label="social media: 0 fed">
+                <span aria-hidden="true"></span><span>social media</span><span class="data-type-count" aria-hidden="true">0</span>
+              </button>
+              <button class="food-item" type="button" data-food="images" aria-label="images: 0 fed">
+                <span aria-hidden="true"></span><span>images</span><span class="data-type-count" aria-hidden="true">0</span>
+              </button>
+              <button class="food-item" type="button" data-food="audio" aria-label="audio: 0 fed">
+                <span aria-hidden="true"></span><span>audio</span><span class="data-type-count" aria-hidden="true">0</span>
+              </button>
+            </div>
+            <div class="supply-row">
+              <span class="folder-icon" aria-hidden="true">▰</span>
+              <span>grants</span>
+              <strong id="credit-count">10</strong>
+            </div>
+            <button id="shop-button" class="button shop-button" type="button">
+              <span class="disc-icon" aria-hidden="true">◉</span>
+              Open shop
+            </button>
+          </div>
+        </section>
+
+        <section class="window progress-window" aria-labelledby="progress-title">
+          <header class="title-bar">
+            <h2 id="progress-title">progress . . .</h2>
+            <button class="title-close" type="button" aria-label="Close progress window" data-close="progress-window">×</button>
+          </header>
+          <div class="window-content progress-content">
+            <div
+              id="progress-track"
+              class="progress-track"
+              role="progressbar"
+              aria-label="Data training progress"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <span id="progress-percent">0%</span>
+          </div>
+        </section>
+
+        <button id="objective-shortcut" class="desktop-shortcut" type="button">
+          <span class="shortcut-icon" aria-hidden="true">i</span>
+          Objective
         </button>
-      </div>
-    </section>
+        <button id="reset-button" class="button reset-button" type="button">Reset game</button>
 
-    <section class="window progress-window" aria-labelledby="progress-title">
-      <header class="title-bar">
-        <h2 id="progress-title">progress . . .</h2>
-        <button class="title-close" type="button" aria-label="Close progress window" data-close="progress-window">×</button>
-      </header>
-      <div class="window-content progress-content">
-        <div
-          id="progress-track"
-          class="progress-track"
-          role="progressbar"
-          aria-label="Pet care progress"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow="0"
-        >
-          <div id="progress-fill" class="progress-fill"></div>
-        </div>
-        <span id="progress-percent">0%</span>
-      </div>
-    </section>
+        <section id="shop-window" class="window shop-window" aria-labelledby="shop-title" hidden>
+          <header class="title-bar">
+            <h2 id="shop-title">pet shop</h2>
+            <button id="shop-close" class="title-close" type="button" aria-label="Close pet shop">×</button>
+          </header>
+          <div class="window-content shop-content">
+            <p>Data pack <span>+4 data</span></p>
+            <p class="shop-balance">Your grants: <strong id="shop-credit-count">10</strong></p>
+            <button id="buy-button" class="button" type="button">Buy data — 5 grants</button>
+            <p id="shop-message" class="shop-message" aria-live="polite">The shop unlocks after training is complete.</p>
+          </div>
+        </section>
 
-    <button id="objective-shortcut" class="desktop-shortcut" type="button">
-      <span class="shortcut-icon" aria-hidden="true">i</span>
-      Objective
-    </button>
+        <section id="objective-window" class="window objective-window" role="dialog" aria-modal="true" aria-labelledby="objective-title">
+          <header class="title-bar">
+            <h2 id="objective-title">objective</h2>
+            <button id="objective-close" class="title-close" type="button" aria-label="Close objective">×</button>
+          </header>
+          <div class="window-content objective-content">
+            <span class="info-icon" aria-hidden="true">i</span>
+            <p id="objective-message">Feed 10 data to complete training!</p>
+          </div>
+          <footer class="dialog-actions">
+            <button id="objective-ok" class="button" type="button">OK</button>
+          </footer>
+        </section>
 
-    <section id="shop-window" class="window shop-window" aria-labelledby="shop-title" hidden>
-      <header class="title-bar">
-        <h2 id="shop-title">pet shop</h2>
-        <button id="shop-close" class="title-close" type="button" aria-label="Close pet shop">×</button>
-      </header>
-      <div class="window-content shop-content">
-        <p>Food pack <span>+3 servings</span></p>
-        <p class="shop-balance">Your credits: <strong id="shop-credit-count">10</strong></p>
-        <button id="buy-button" class="button" type="button">Buy food — 5 credits</button>
-        <p id="shop-message" class="shop-message" aria-live="polite">A little food goes a long way.</p>
-      </div>
-    </section>
-
-    <section id="objective-window" class="window objective-window" role="dialog" aria-modal="true" aria-labelledby="objective-title">
-      <header class="title-bar">
-        <h2 id="objective-title">objective</h2>
-        <button id="objective-close" class="title-close" type="button" aria-label="Close objective">×</button>
-      </header>
-      <div class="window-content objective-content">
-        <span class="info-icon" aria-hidden="true">i</span>
-        <p id="objective-message">Feed your pet! Visit the shop if you run out of food.</p>
-      </div>
-      <footer class="dialog-actions">
-        <button id="objective-ok" class="button" type="button">OK</button>
-      </footer>
-    </section>
-
-    <p id="game-status" class="visually-hidden" role="status" aria-live="polite"></p>
-  </main>
+        <p id="game-status" class="visually-hidden" role="status" aria-live="polite"></p>
+      </main>
+    </div>
+  </div>
+  <div id="game-over-overlay" class="game-over-overlay" role="alertdialog" aria-modal="true" aria-labelledby="game-over-title" hidden>
+    <div class="game-over-content">
+      <p id="game-over-title">GAME OVER</p>
+      <button id="game-over-reset" class="button" type="button">Reset game</button>
+    </div>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>
