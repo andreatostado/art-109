@@ -358,15 +358,10 @@ button {
 
 .supply-row {
   display: grid;
-  grid-template-columns: 28px 1fr auto;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 8px;
   min-height: 38px;
-}
-
-.folder-icon {
-  color: #514700;
-  font-size: 23px;
 }
 
 .shop-button {
@@ -534,6 +529,13 @@ body.is-overloaded .desktop {
   font-size: clamp(48px, 12vw, 144px);
   font-weight: 900;
   letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.game-over-message {
+  margin: -1rem 0 0;
+  font-size: clamp(12px, 2vw, 18px);
+  font-weight: 700;
   text-align: center;
 }
 
