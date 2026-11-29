@@ -290,7 +290,7 @@ function render() {
     foodInstructions.textContent = "SYSTEM OVERLOAD!";
   } else if (state.progress === 100) {
     const squareNoun = remainingExtraSquares === 1 ? "square" : "squares";
-    foodInstructions.textContent = `Training complete. Buy more data and feed ${remainingExtraSquares} extra ${squareNoun} to overload the subject.`;
+    foodInstructions.textContent = `Training complete. `;
   } else if (state.dataSquares === 0) {
     foodInstructions.textContent = "Training is complete. Open the shop to restock.";
   } else {
@@ -305,7 +305,7 @@ function getMostFedDataType() {
   const counts = Object.entries(state.dataFed);
   const highestCount = Math.max(...counts.map(([, count]) => count));
   const leaders = counts.filter(([, count]) => count === highestCount);
-  return highestCount > 0 && leaders.length === 1 ? leaders[0][0] : null;
+  return leaders[Math.floor(Math.random() * leaders.length)][0];
 }
 
 function feedPet(dataType) {
@@ -322,22 +322,15 @@ function feedPet(dataType) {
     if (state.progress === 100) {
       petDisplay.classList.add("is-complete");
       const mostFedDataType = getMostFedDataType();
-      if (mostFedDataType) {
-        const subject = subjectByDataType[mostFedDataType];
-        cancelFeedingReaction();
-        restingSubject = subject;
-        setPetImage(subject);
-        speechBubble.textContent = subject.speech;
-        speechBubble.hidden = false;
-        subjectChanged = true;
-        careMessage.textContent = `Training complete! ${mostFedDataType} was the most-fed data type.`;
-        announce(`Training complete. The subject changed based on ${mostFedDataType}.`);
-      } else {
-        speechBubble.textContent = "";
-        speechBubble.hidden = true;
-        careMessage.textContent = "Training complete! The data types were tied, so the subject stays neutral.";
-        announce("Training complete. The data types were tied, so the subject stays neutral.");
-      }
+      const subject = subjectByDataType[mostFedDataType];
+      cancelFeedingReaction();
+      restingSubject = subject;
+      setPetImage(subject);
+      speechBubble.textContent = subject.speech;
+      speechBubble.hidden = false;
+      subjectChanged = true;
+      careMessage.textContent = `Training complete! ${mostFedDataType} was the most-fed data type.`;
+      announce(`Training complete. The subject changed based on ${mostFedDataType}.`);
     } else {
       careMessage.textContent = `The subject learned from ${dataType}.`;
       announce(`${dataType} added. Training progress is ${state.progress} percent.`);
@@ -515,7 +508,7 @@ document.querySelector("#objective-shortcut").addEventListener("click", () => {
     : state.isOverloading
       ? "The subject is overloaded. Game over is imminent."
       : state.progress === 100
-        ? "Training complete! Buy extra data and feed 5 additional squares to overload the subject."
+        ? "Training complete! "
         : "Feed 10 data squares to complete training. Purchases unlock at 100%,";
   objectiveWindow.hidden = false;
   document.querySelector("#objective-ok").focus();
